@@ -1,0 +1,23 @@
+{
+  "scenarioName": "Instancia reducida para Branch and Bound",
+  "currency": "COP",
+  "loadUnit": "kg",
+  "aidTypes": [
+    {"id": "A1", "name": "Kit", "unit": "kits", "indivisible": true, "loadPerUnit": 2}
+  ],
+  "priorities": [
+    {"id": "P1", "name": "Alta", "weight": 2},
+    {"id": "P2", "name": "Media", "weight": 1}
+  ],
+  "centers": [
+    {"id": "C1", "name": "Centro único", "active": true, "dispatchCapacity": 7, "inventory": {"A1": 8}}
+  ],
+  "zones": [
+    {"id": "Z1", "name": "Zona alta", "priorityId": "P1", "population": 4, "demand": {"A1": 4}},
+    {"id": "Z2", "name": "Zona media", "priorityId": "P2", "population": 4, "demand": {"A1": 4}}
+  ],
+  "routes": [
+    {"id": "R1", "centerId": "C1", "zoneId": "Z1", "available": true, "cost": 1, "capacity": 4.5},
+    {"id": "R2", "centerId": "C1", "zoneId": "Z2", "available": true, "cost": 1, "capacity": 8}
+  ]
+}

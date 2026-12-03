@@ -50,7 +50,7 @@ El botón **Guardar** almacena el escenario en `localStorage` del navegador. La 
 
 ## Integración con backend
 
-El adaptador HTTP está en `src/services/api.js`. Por defecto intenta usar `http://localhost:8000` y enviar el escenario mediante `POST /scenarios/optimize`. Este endpoint es provisional: debe coincidir con el contrato que implemente el backend Python.
+El adaptador HTTP está en `src/services/api.js`. Por defecto usa `http://localhost:8000` y envía el escenario mediante `POST /scenarios/optimize`. Consulta el [contrato de integración](docs/CONTRATO_INTEGRACION.md) y las [instrucciones de inicio del backend](../README.md).
 
 Se puede configurar la URL con un archivo `.env` basado en `.env.example`, por ejemplo:
 
@@ -58,15 +58,11 @@ Se puede configurar la URL con un archivo `.env` basado en `.env.example`, por e
 VITE_API_URL=http://localhost:8000
 ```
 
-El frontend todavía no ejecuta el solver ni presenta resultados de optimización reales. El botón de envío solo funcionará cuando exista el endpoint correspondiente y el backend esté activo.
+El backend ejecuta el solver y devuelve los resultados. El botón **Enviar a optimización** abre la vista **Resultados**, con indicadores, gráficas de cobertura y tablas de entregas, inventario, envíos y rutas.
 
-## Decisiones pendientes de acordar con el equipo
+## Decisiones de integración
 
-1. Unidad de la capacidad de despacho de centros.
-2. Unidad de capacidad de rutas cuando se transportan tipos de ayuda con unidades diferentes. No se deben sumar directamente litros y kits sin definir una conversión o una capacidad por tipo de ayuda.
-3. Uso matemático de los pesos de prioridad en la función objetivo.
-4. Estructura definitiva de la API y formato de respuesta del solver.
-5. Base de datos y persistencia compartida, si se implementan.
+La unidad de carga, las capacidades, los costos y el uso de los pesos de prioridad están definidos en el [informe de optimización](../ayudas_humanitarias_backend/docs/INFORME_PARTE_OPTIMIZACION.md). La persistencia compartida queda pendiente de definición.
 
 ## Estructura
 

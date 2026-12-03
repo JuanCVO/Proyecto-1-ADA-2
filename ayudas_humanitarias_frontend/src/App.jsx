@@ -1,12 +1,13 @@
 import React, { useMemo, useRef, useState } from "react";
 import {
-  Activity, Boxes, Building2, ChevronRight, CircleAlert, Download, FileJson,
+  Activity, BarChart3, Boxes, Building2, ChevronRight, CircleAlert, Download, FileJson,
   FileUp, HeartHandshake, LayoutDashboard, MapPin, Package, Plus, Route,
   Save, Send, ShieldCheck, Trash2, Truck, Upload, X
 } from "lucide-react";
 import { sampleScenario } from "./data/sampleScenario";
 import { validateScenario } from "./utils/validation";
 import { sendScenarioToBackend } from "./services/api";
+import OptimizationResults from "./components/OptimizationResults";
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const nav = [
@@ -15,7 +16,8 @@ const nav = [
   ["aid", "Tipos de ayuda", Package],
   ["zones", "Zonas y demandas", MapPin],
   ["routes", "Rutas", Route],
-  ["scenario", "Escenarios", FileJson]
+  ["scenario", "Escenarios", FileJson],
+  ["results", "Resultados", BarChart3]
 ];
 
 function Stat({ label, value, hint, icon: Icon }) {
@@ -38,6 +40,7 @@ export default function App() {
   const [active, setActive] = useState("dashboard");
   const [notice, setNotice] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [optimization, setOptimization] = useState(null);
   const fileRef = useRef(null);
 
   const update = (key, value) => setScenario(prev => ({ ...prev, [key]: value }));
@@ -81,12 +84,14 @@ export default function App() {
       setNotice({ type: "error", text: `Corrige los ${errors.length} errores de validación antes de enviar.` });
       return;
     }
+    setNotice(null);
     setBusy(true);
+    setActive("results");
     try {
       const result = await sendScenarioToBackend(scenario);
-      setNotice({ type: "success", text: "El backend recibió el escenario. Respuesta: " + JSON.stringify(result).slice(0, 180) });
+      setOptimization({ result, scenario });
     } catch (e) {
-      setNotice({ type: "error", text: `No fue posible conectar con el backend: ${e.message}. Revisa que esté iniciado y que la ruta /scenarios/optimize esté implementada.` });
+      setNotice({ type: "error", text: "No se pudo obtener un resultado. " + e.message });
     } finally {
       setBusy(false);
     }
@@ -115,6 +120,7 @@ export default function App() {
         {active === "zones" && <Zones scenario={scenario} update={update}/>}
         {active === "routes" && <Routes scenario={scenario} update={update}/>}
         {active === "scenario" && <ScenarioPage scenario={scenario} errors={errors} fileRef={fileRef} importFile={importFile} exportFile={exportFile} setScenario={setScenario}/>}
+        {active === "results" && <OptimizationResults optimization={optimization} currentScenario={scenario} busy={busy}/>}
         <footer>HumanAid · Proyecto final de Análisis y Diseño de Algoritmos II <span>Interfaz de gestión de escenarios</span></footer>
       </main>
       <input ref={fileRef} hidden type="file" accept=".json,application/json" onChange={e => e.target.files?.[0] && importFile(e.target.files[0])}/>
@@ -133,7 +139,7 @@ function Dashboard({ scenario, stats, errors, setActive }) {
     </div>
     <div className="two-col">
       <section className="panel"><div className="panel-heading"><div><h3>Configuración del escenario</h3><p>Accede a los módulos para completar los datos.</p></div><span className="tag">En edición</span></div>
-        {nav.slice(1).map(([id,label,Icon]) => <button className="quick-link" key={id} onClick={() => setActive(id)}><span className="quick-icon"><Icon size={18}/></span><span>{label}</span><ChevronRight size={16}/></button>)}
+        {nav.slice(1, -1).map(([id,label,Icon]) => <button className="quick-link" key={id} onClick={() => setActive(id)}><span className="quick-icon"><Icon size={18}/></span><span>{label}</span><ChevronRight size={16}/></button>)}
       </section>
       <section className="panel"><div className="panel-heading"><div><h3>Validación de datos</h3><p>Revisión previa al envío al solver.</p></div></div>
         <div className={`validation-summary ${errors.length ? "has-errors" : "valid"}`}><div className="validation-number">{errors.length}</div><div><b>{errors.length ? "Hay observaciones por corregir" : "Estructura de datos válida"}</b><small>{errors.length ? "Corrige los errores en los módulos correspondientes." : "El escenario cumple las validaciones básicas del frontend."}</small></div></div>

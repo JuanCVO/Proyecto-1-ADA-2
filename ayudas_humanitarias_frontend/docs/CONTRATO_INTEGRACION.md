@@ -1,45 +1,30 @@
-# Contrato de integración frontend-backend (propuesta)
+# Contrato de integración frontend y backend
 
 ## Solicitud
-`POST /scenarios/optimize`
-`Content-Type: application/json`
 
-El frontend envía un objeto escenario con los campos descritos en `README.md`.
+`POST /scenarios/optimize` recibe el objeto escenario con `Content-Type: application/json`. El formato conserva las listas `aidTypes`, `priorities`, `centers`, `zones` y `routes` del frontend. Las cantidades de inventario o demanda omitidas para un tipo de ayuda se interpretan como cero. Las rutas, prioridades y cantidades deben referenciar entidades existentes.
 
-## Ejemplo de respuesta sugerida
-```json
-{
-  "status": "Optimal",
-  "objective_value": 123456,
-  "global_coverage": 0.78,
-  "coverage_by_zone": [
-    {"zone_id": "Z1", "coverage": 0.9}
-  ],
-  "coverage_by_aid": [
-    {"aid_id": "A1", "coverage": 0.75}
-  ],
-  "shipments": [
-    {
-      "center_id": "C1",
-      "zone_id": "Z1",
-      "aid_id": "A1",
-      "quantity": 20,
-      "route_id": "R1"
-    }
-  ],
-  "unmet_demand": [],
-  "transport_cost": 250000,
-  "remaining_inventory": []
-}
-```
+| Campo opcional | Significado |
+|---|---|
+| `loadUnit` | Unidad común de carga de todo el escenario. Por defecto se usan unidades de carga equivalente (`UCE`). |
+| `aidTypes[].loadPerUnit` | Carga de una unidad de la ayuda. En UCE, el valor por defecto es 1. Si se declara otra unidad de carga, cada tipo debe traer su factor. |
+| `transportBudget` | Costo máximo total en la moneda del escenario. Se puede omitir o enviar como `null` para operar sin presupuesto. El valor cero aplica el límite de cero. |
+| `centers[].reserve` | Objeto de reservas por identificador de ayuda, en la unidad de cada ayuda y hasta el inventario disponible. Las reservas omitidas valen cero. |
 
-Los nombres son una propuesta y deben confirmarse entre los integrantes antes de programar la integración definitiva.
+`dispatchCapacity` y `capacity` se expresan en la unidad común. `cost` es el costo proporcional por unidad de carga transportada. Por ejemplo, tres kits de 4 kg enviados por una ruta de 100 COP/kg consumen 12 kg de capacidad y cuestan 1 200 COP. Los factores, el presupuesto y las reservas se pueden definir en un archivo JSON e importar desde la interfaz.
 
-## Acuerdos que el equipo debe cerrar
-- Unidad de capacidad de cada ruta.
-- Si los costos se cobran por unidad enviada o por viaje/ruta.
-- Si la capacidad de despacho del centro es global o por tipo de ayuda.
-- Si el inventario se persiste en SQLite u otro mecanismo.
-- Nombre y formato definitivo del endpoint.
-- Estructura exacta de la respuesta del solver.
-- Política CORS y URL de despliegue.
+## Respuesta
+
+| Campo | Significado |
+|---|---|
+| `status`, `coverage_status`, `cost_status` | Estado general y por etapa. `Optimal` confirma el óptimo, `Feasible` indica una solución verificada con óptimo pendiente. Una etapa omitida tiene estado nulo. |
+| `verified` | Indica que las cantidades devueltas pasaron la comprobación de factibilidad. Cuando es falso, se reportan los estados y las métricas del modelo. |
+| `objective_value` | Cobertura ponderada por prioridad, de 0 a 1. |
+| `global_coverage`, `coverage_by_zone`, `coverage_by_aid` | Fracciones de cobertura, de 0 a 1. `null` indica que no existe demanda sobre la cual calcular la cobertura. |
+| `shipments` | Envíos positivos con `center_id`, `zone_id`, `aid_id`, `quantity` y `route_id`. |
+| `receipts`, `unmet_demand` | Cantidad recibida y demanda por zona y ayuda, y lista de faltantes positivos. |
+| `routes_used`, `transport_cost` | Carga y costo por ruta utilizada, y costo total. |
+| `remaining_inventory` | Cantidad restante por centro y ayuda, incluidos los centros inactivos. |
+| `model` | Número total de variables, variables enteras, restricciones por etapa y tiempo de ejecución del solver. |
+
+Los datos inválidos generan una respuesta HTTP 422 con el detalle de validación. En desarrollo local, el endpoint permite solicitudes de la interfaz en `localhost` o `127.0.0.1`.

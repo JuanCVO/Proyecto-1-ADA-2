@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.py[cod]
+/proyectoFinalADAII.pdf
+/ayudas_humanitarias_backend/docs/GUIA_LOCAL_BRANCH_AND_BOUND.md

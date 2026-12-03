@@ -1,7 +1,5 @@
 # Aporte al informe técnico: frontend, gestión de datos e instancia pequeña
 
-> Borrador base. Completar con los nombres y versiones exactas de las tecnologías finalmente adoptadas y con resultados medidos al ejecutar el solver.
-
 ## 1. Descripción del problema
 
 El proyecto aborda la distribución de ayudas humanitarias desde varios centros de almacenamiento hacia distintas zonas afectadas por una emergencia. Cada centro dispone de inventarios limitados y una capacidad máxima de despacho. Cada zona presenta una población afectada, una prioridad y una demanda específica para cada tipo de ayuda. La conexión entre centros y zonas se representa mediante rutas que pueden estar disponibles o bloqueadas, con costos y capacidades de transporte.
@@ -10,40 +8,36 @@ La dificultad principal consiste en decidir qué cantidades enviar desde cada ce
 
 ## 2. Supuestos de entrada y gestión
 
-Para la instancia de demostración se adoptan los siguientes supuestos, sujetos a aprobación del equipo:
+La instancia de demostración se ejecutó con los siguientes supuestos.
 
 1. Cada centro, zona, tipo de ayuda, prioridad y ruta posee un identificador único.
 2. Las cantidades de inventario y demanda se expresan en la unidad definida para cada tipo de ayuda.
 3. Los valores de inventario, demanda, población, costos y capacidades no pueden ser negativos.
 4. Una ruta bloqueada no puede ser utilizada por el modelo de optimización.
-5. La prioridad se representa mediante un peso numérico positivo; el significado matemático final de esos pesos debe documentarse en el apartado del modelo.
+5. La prioridad se representa mediante un peso numérico positivo que pondera el aporte de cada zona a la función objetivo de cobertura.
 6. Los tipos de ayuda pueden ser fraccionables o indivisibles. Los indivisibles requieren variables enteras en el modelo.
-7. La capacidad de cada ruta debe interpretarse con una unidad común acordada por el equipo. No debe sumarse directamente agua en litros con kits sin una conversión o definición de capacidad coherente.
-8. El frontend realiza validaciones de formato y consistencia básica; el backend debe validar nuevamente los datos antes de construir el modelo.
+7. La capacidad de despacho de cada centro y la capacidad de cada ruta se expresan en una unidad de carga común. La instancia pequeña usa unidades de carga equivalente (UCE), con un factor de 1 UCE por cada litro o kit registrado. El costo de cada ruta es proporcional a la carga, en COP por UCE.
+8. El frontend realiza validaciones de formato y consistencia básica. El backend valida nuevamente los datos antes de construir el modelo.
 
 ## 3. Arquitectura del software
 
-Se propone una arquitectura por capas:
+El sistema usa una arquitectura por capas.
 
-- **Presentación (frontend):** interfaz React para crear, editar, consultar y cargar la información del escenario.
+- **Presentación (frontend):** interfaz React para crear, editar, consultar y cargar la información del escenario. La vista Resultados muestra indicadores, gráficas de cobertura y tablas de distribución.
 - **Validación de entrada:** reglas de consistencia para identificadores, referencias entre entidades, cantidades y campos obligatorios.
-- **Comunicación (API):** servicio HTTP que envía el escenario serializado en JSON al backend.
+- **Comunicación (API):** el frontend envía el escenario serializado en JSON a `POST /scenarios/optimize` y recibe los resultados del backend.
 - **Lógica de negocio y optimización (backend):** módulo Python que construye el modelo matemático, ejecuta el solver e interpreta la solución.
-- **Persistencia:** SQLite como alternativa ligera para guardar escenarios, si el equipo decide implementar almacenamiento persistente.
+- **Persistencia:** el navegador guarda el escenario localmente mediante `localStorage`. Los archivos JSON permiten importar y exportar escenarios.
 
-El frontend no construye ni resuelve las ecuaciones de optimización. Su responsabilidad es preparar los datos, detectar errores de entrada y presentar la información de forma comprensible.
+El frontend prepara los datos, detecta errores de entrada y presenta los resultados. El backend construye y resuelve el modelo matemático.
 
-## 4. Tecnologías propuestas
+## 4. Tecnologías utilizadas
 
-- React: construcción de componentes y vistas reutilizables.
-- Vite: servidor de desarrollo y proceso de compilación del frontend.
-- JavaScript: lógica de interacción, transformación y validación de datos.
-- CSS: estilos adaptables a diferentes tamaños de pantalla.
-- JSON: formato de importación, exportación e intercambio de escenarios.
-- Python con FastAPI: API de integración propuesta para el backend.
-- SQLite: alternativa propuesta de persistencia local.
-
-Las tecnologías deben actualizarse en este apartado si el equipo acuerda otras herramientas.
+- React y React DOM 18.3.1 para construir y renderizar los componentes.
+- Vite 6.4.6 para el desarrollo y la compilación del frontend.
+- JavaScript y CSS para la interacción, la validación y el diseño adaptable.
+- JSON para la importación, la exportación y el intercambio de escenarios.
+- Python 3.10.11 y FastAPI 0.162.5 para la API, con HiGHS a través de SciPy 1.15.3 para la optimización.
 
 ## 5. Instancia pequeña de prueba
 
@@ -67,7 +61,7 @@ Se preparó una instancia ilustrativa con dos centros de almacenamiento, cuatro 
 
 ### 5.3 Rutas
 
-La instancia contiene ocho conexiones entre centros y zonas. Siete se encuentran disponibles y una está bloqueada. Cada ruta tiene un costo y una capacidad máxima, registrados en el archivo JSON de ejemplo.
+La instancia contiene ocho conexiones entre centros y zonas. Siete se encuentran disponibles y una está bloqueada. Cada ruta tiene un costo y una capacidad máxima, registrados en el escenario de ejemplo incluido en el frontend.
 
 ### 5.4 Validación de la instancia
 
@@ -87,22 +81,35 @@ También se calculó el balance entre inventario de centros activos y demanda to
 
 Este balance confirma que la instancia representa un caso de recursos insuficientes, como contempla el enunciado. Es un cálculo agregado de entrada; no representa una asignación óptima ni considera las capacidades de centros y rutas.
 
-### 5.6 Resultados de optimización pendientes
+### 5.6 Resultados de optimización
 
-Los siguientes valores solo se podrán completar después de que el backend construya el modelo y ejecute el solver:
+Se ejecutó la instancia pequeña con los datos originales. El solver reportó un óptimo en ambas etapas y el backend verificó la solución. El tiempo indicado corresponde a la suma de las llamadas al solver en esa ejecución.
 
 | Indicador | Resultado |
 |---|---|
-| Número de variables | Pendiente de ejecución del solver |
-| Número de restricciones | Pendiente de ejecución del solver |
-| Tiempo de solución | Pendiente de ejecución del solver |
-| Valor de función objetivo | Pendiente de ejecución del solver |
-| Cobertura global y por zona | Pendiente de ejecución del solver |
-| Demanda no satisfecha por zona y ayuda | Pendiente de ejecución del solver |
-| Rutas utilizadas e inventario restante | Pendiente de ejecución del solver |
+| Variables | 33 en total, 22 enteras |
+| Restricciones | 27 en la etapa de cobertura y 28 en la etapa de costo |
+| Tiempo de solución | 0,027 s |
+| Valor del objetivo ponderado | 0,741475 |
+| Cobertura global | 61,81 % |
+| Costo total de transporte | 324 000 COP |
+| Rutas utilizadas | R1, R2, R5, R6 y R7 |
 
-No se reportan resultados numéricos de optimización sin una ejecución verificable del modelo.
+| Tipo de ayuda | Demandado | Entregado | Demanda pendiente | Cobertura |
+|---|---:|---:|---:|---:|
+| Agua (litros) | 325 | 165 | 160 | 50,77 % |
+| Kit de mercado (kits) | 107 | 60 | 47 | 56,07 % |
+| Kit de aseo (kits) | 70 | 55 | 15 | 78,57 % |
+
+| Zona | Cobertura | Agua pendiente (litros) | Mercado pendiente (kits) | Aseo pendiente (kits) |
+|---|---:|---:|---:|---:|
+| Zona A - Ribera | 91,67 % | 30 | 0 | 0 |
+| Zona B - Centro poblado | 77,78 % | 15 | 15 | 0 |
+| Zona C - Vereda | 22,22 % | 70 | 20 | 5 |
+| Zona D - Periferia | 0 % | 45 | 12 | 10 |
+
+Los dos centros agotaron su capacidad de despacho. Quedaron 10 litros de agua en el Centro Norte y 5 en el Centro Sur. Ambos despacharon todos sus kits. Por ello, el faltante de agua superó en 15 litros el déficit preliminar calculado a partir del inventario.
 
 ## 6. Responsabilidad del frontend
 
-El módulo desarrollado permite crear y administrar centros, inventarios, tipos de ayuda, zonas, demandas, prioridades y rutas. Incluye importación y exportación JSON, persistencia local en el navegador, validaciones de consistencia, una instancia pequeña y un balance preliminar de oferta y demanda por tipo de ayuda. El adaptador HTTP queda preparado con una ruta provisional que deberá ajustarse al contrato definitivo del backend. La ejecución del solver y la interpretación matemática de sus resultados corresponden al módulo de optimización del equipo.
+El módulo desarrollado permite crear y administrar centros, inventarios, tipos de ayuda, zonas, demandas, prioridades y rutas. Incluye importación y exportación JSON, persistencia local en el navegador, validaciones de consistencia, una instancia pequeña y un balance preliminar de oferta y demanda por tipo de ayuda. La vista Resultados presenta el estado del solver, las coberturas, el costo, los envíos, la demanda atendida y pendiente, las rutas utilizadas y el inventario restante. La ejecución del solver y la verificación matemática de sus resultados corresponden al módulo de optimización del equipo.

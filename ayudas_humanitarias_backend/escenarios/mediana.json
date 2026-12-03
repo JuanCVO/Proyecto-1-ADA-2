@@ -1,0 +1,66 @@
+{
+  "scenarioName": "Instancia mediana - Emergencia regional",
+  "currency": "COP",
+  "loadUnit": "kg",
+  "transportBudget": 90000,
+  "aidTypes": [
+    {"id": "A1", "name": "Agua", "unit": "litros", "indivisible": false, "loadPerUnit": 1},
+    {"id": "A2", "name": "Kit de mercado", "unit": "kits", "indivisible": true, "loadPerUnit": 4},
+    {"id": "A3", "name": "Kit de aseo", "unit": "kits", "indivisible": true, "loadPerUnit": 2},
+    {"id": "A4", "name": "Kit de descanso", "unit": "kits", "indivisible": true, "loadPerUnit": 3},
+    {"id": "A5", "name": "Kit para primera infancia", "unit": "kits", "indivisible": true, "loadPerUnit": 2}
+  ],
+  "priorities": [
+    {"id": "P1", "name": "Crítica", "weight": 4},
+    {"id": "P2", "name": "Alta", "weight": 3},
+    {"id": "P3", "name": "Media", "weight": 2},
+    {"id": "P4", "name": "Baja", "weight": 1}
+  ],
+  "centers": [
+    {"id": "C1", "name": "Norte", "active": true, "dispatchCapacity": 280, "inventory": {"A1": 138, "A2": 22, "A3": 18, "A4": 11, "A5": 9}, "reserve": {"A1": 30, "A2": 5}},
+    {"id": "C2", "name": "Oriente", "active": true, "dispatchCapacity": 250, "inventory": {"A1": 112, "A2": 18, "A3": 25, "A4": 18, "A5": 11}, "reserve": {"A3": 7}},
+    {"id": "C3", "name": "Sur", "active": true, "dispatchCapacity": 250, "inventory": {"A1": 125, "A2": 20, "A3": 25, "A4": 13, "A5": 12}},
+    {"id": "C4", "name": "Occidente", "active": true, "dispatchCapacity": 260, "inventory": {"A1": 124, "A2": 18, "A3": 17, "A4": 19, "A5": 13}, "reserve": {"A5": 5}},
+    {"id": "C5", "name": "Alterno", "active": false, "dispatchCapacity": 290, "inventory": {"A1": 140, "A2": 24, "A3": 19, "A4": 15, "A5": 10}}
+  ],
+  "zones": [
+    {"id": "Z1", "name": "Ribera", "priorityId": "P1", "population": 520, "demand": {"A1": 81, "A2": 12, "A3": 14, "A4": 8, "A5": 7}},
+    {"id": "Z2", "name": "Puente", "priorityId": "P1", "population": 480, "demand": {"A1": 76, "A2": 11, "A3": 11, "A4": 9, "A5": 5}},
+    {"id": "Z3", "name": "La Vega", "priorityId": "P2", "population": 430, "demand": {"A1": 72, "A2": 10, "A3": 11, "A4": 8, "A5": 7}},
+    {"id": "Z4", "name": "La Isla", "priorityId": "P2", "population": 405, "demand": {"A1": 70, "A2": 10, "A3": 9, "A4": 7, "A5": 6}},
+    {"id": "Z5", "name": "Buenavista", "priorityId": "P2", "population": 380, "demand": {"A1": 62, "A2": 12, "A3": 10, "A4": 7, "A5": 6}},
+    {"id": "Z6", "name": "El Bosque", "priorityId": "P3", "population": 350, "demand": {"A1": 61, "A2": 9, "A3": 9, "A4": 5, "A5": 4}},
+    {"id": "Z7", "name": "Los Pinos", "priorityId": "P3", "population": 320, "demand": {"A1": 57, "A2": 8, "A3": 9, "A4": 6, "A5": 3}},
+    {"id": "Z8", "name": "La Loma", "priorityId": "P3", "population": 290, "demand": {"A1": 50, "A2": 8, "A3": 8, "A4": 6, "A5": 4}},
+    {"id": "Z9", "name": "El Refugio", "priorityId": "P4", "population": 240, "demand": {"A1": 46, "A2": 7, "A3": 8, "A4": 5, "A5": 4}},
+    {"id": "Z10", "name": "Mirador", "priorityId": "P4", "population": 205, "demand": {"A1": 42, "A2": 6, "A3": 7, "A4": 4, "A5": 3}}
+  ],
+  "routes": [
+    {"id": "R01", "centerId": "C1", "zoneId": "Z1", "available": true, "cost": 85, "capacity": 110},
+    {"id": "R02", "centerId": "C1", "zoneId": "Z2", "available": false, "cost": 115, "capacity": 105},
+    {"id": "R03", "centerId": "C1", "zoneId": "Z3", "available": true, "cost": 130, "capacity": 92},
+    {"id": "R04", "centerId": "C1", "zoneId": "Z6", "available": true, "cost": 145, "capacity": 82},
+    {"id": "R05", "centerId": "C1", "zoneId": "Z8", "available": true, "cost": 160, "capacity": 80},
+    {"id": "R06", "centerId": "C2", "zoneId": "Z1", "available": true, "cost": 120, "capacity": 92},
+    {"id": "R07", "centerId": "C2", "zoneId": "Z3", "available": true, "cost": 95, "capacity": 105},
+    {"id": "R08", "centerId": "C2", "zoneId": "Z4", "available": true, "cost": 90, "capacity": 110},
+    {"id": "R09", "centerId": "C2", "zoneId": "Z5", "available": true, "cost": 115, "capacity": 99},
+    {"id": "R10", "centerId": "C2", "zoneId": "Z7", "available": true, "cost": 155, "capacity": 82},
+    {"id": "R11", "centerId": "C2", "zoneId": "Z9", "available": true, "cost": 170, "capacity": 75},
+    {"id": "R12", "centerId": "C3", "zoneId": "Z2", "available": true, "cost": 95, "capacity": 104},
+    {"id": "R13", "centerId": "C3", "zoneId": "Z4", "available": true, "cost": 125, "capacity": 92},
+    {"id": "R14", "centerId": "C3", "zoneId": "Z5", "available": true, "cost": 90, "capacity": 98},
+    {"id": "R15", "centerId": "C3", "zoneId": "Z6", "available": true, "cost": 120, "capacity": 88},
+    {"id": "R16", "centerId": "C3", "zoneId": "Z8", "available": false, "cost": 130, "capacity": 86},
+    {"id": "R17", "centerId": "C3", "zoneId": "Z10", "available": true, "cost": 145, "capacity": 75},
+    {"id": "R18", "centerId": "C4", "zoneId": "Z1", "available": true, "cost": 130, "capacity": 93},
+    {"id": "R19", "centerId": "C4", "zoneId": "Z2", "available": true, "cost": 120, "capacity": 101},
+    {"id": "R20", "centerId": "C4", "zoneId": "Z5", "available": true, "cost": 95, "capacity": 103},
+    {"id": "R21", "centerId": "C4", "zoneId": "Z7", "available": true, "cost": 100, "capacity": 95},
+    {"id": "R22", "centerId": "C4", "zoneId": "Z9", "available": true, "cost": 120, "capacity": 84},
+    {"id": "R23", "centerId": "C4", "zoneId": "Z10", "available": true, "cost": 130, "capacity": 77},
+    {"id": "R24", "centerId": "C5", "zoneId": "Z1", "available": true, "cost": 75, "capacity": 126},
+    {"id": "R25", "centerId": "C5", "zoneId": "Z2", "available": true, "cost": 80, "capacity": 114},
+    {"id": "R26", "centerId": "C5", "zoneId": "Z7", "available": true, "cost": 110, "capacity": 112}
+  ]
+}
