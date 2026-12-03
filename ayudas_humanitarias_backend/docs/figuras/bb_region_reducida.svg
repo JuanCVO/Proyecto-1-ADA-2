@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 540" width="520" height="540" font-family="Arial, sans-serif" font-size="12">
+<rect width="520" height="540" fill="white"/>
+<line x1="70" y1="390" x2="70" y2="54.0" stroke="#eef1f5"/>
+<line x1="70" y1="390" x2="438.0" y2="390" stroke="#eef1f5"/>
+<text x="70" y="406" text-anchor="middle" fill="#334">0</text>
+<text x="62" y="394" text-anchor="end" fill="#334">0</text>
+<line x1="150" y1="390" x2="150" y2="54.0" stroke="#eef1f5"/>
+<line x1="70" y1="310" x2="438.0" y2="310" stroke="#eef1f5"/>
+<text x="150" y="406" text-anchor="middle" fill="#334">1</text>
+<text x="62" y="314" text-anchor="end" fill="#334">1</text>
+<line x1="230" y1="390" x2="230" y2="54.0" stroke="#eef1f5"/>
+<line x1="70" y1="230" x2="438.0" y2="230" stroke="#eef1f5"/>
+<text x="230" y="406" text-anchor="middle" fill="#334">2</text>
+<text x="62" y="234" text-anchor="end" fill="#334">2</text>
+<line x1="310" y1="390" x2="310" y2="54.0" stroke="#eef1f5"/>
+<line x1="70" y1="150" x2="438.0" y2="150" stroke="#eef1f5"/>
+<text x="310" y="406" text-anchor="middle" fill="#334">3</text>
+<text x="62" y="154" text-anchor="end" fill="#334">3</text>
+<line x1="390" y1="390" x2="390" y2="54.0" stroke="#eef1f5"/>
+<line x1="70" y1="70" x2="438.0" y2="70" stroke="#eef1f5"/>
+<text x="390" y="406" text-anchor="middle" fill="#334">4</text>
+<text x="62" y="74" text-anchor="end" fill="#334">4</text>
+<polygon points="70.0,390.0 250.0,390.0 250.0,290.0 70.0,110.0" fill="#2374d8" fill-opacity="0.16" stroke="#2374d8" stroke-width="1.5"/>
+<polygon points="70.0,390.0 230.0,390.0 230.0,270.0 70.0,110.0" fill="none" stroke="#7a3fb0" stroke-width="1.2" stroke-dasharray="5 3"/>
+<line x1="230" y1="390" x2="230" y2="54.0" stroke="#7a3fb0" stroke-width="1"/>
+<text x="234" y="66.0" fill="#7a3fb0">x₁ = 2</text>
+<line x1="310" y1="390" x2="310" y2="54.0" stroke="#b54732" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="314" y="66.0" fill="#b54732">x₁ ≥ 3: vacío</text>
+<line x1="70" y1="310" x2="438.0" y2="310" stroke="#0f8a5f" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="70" y1="230" x2="438.0" y2="230" stroke="#0f8a5f" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="358.0" y="306" fill="#0f8a5f">x₂ = 1</text>
+<text x="358.0" y="226" fill="#0f8a5f">x₂ = 2</text>
+<line x1="140.0" y1="70" x2="300.0" y2="390" stroke="#d98a00" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="110.0" y1="70" x2="270.0" y2="390" stroke="#d98a00" stroke-width="1.4" />
+<circle cx="70" cy="390" r="3.2" fill="#243b53"/>
+<circle cx="70" cy="310" r="3.2" fill="#243b53"/>
+<circle cx="70" cy="230" r="3.2" fill="#243b53"/>
+<circle cx="70" cy="150" r="3.2" fill="#243b53"/>
+<circle cx="70" cy="70" r="3.2" fill="#c3ccd6"/>
+<circle cx="150" cy="390" r="3.2" fill="#243b53"/>
+<circle cx="150" cy="310" r="3.2" fill="#243b53"/>
+<circle cx="150" cy="230" r="3.2" fill="#243b53"/>
+<circle cx="150" cy="150" r="3.2" fill="#c3ccd6"/>
+<circle cx="150" cy="70" r="3.2" fill="#c3ccd6"/>
+<circle cx="230" cy="390" r="3.2" fill="#243b53"/>
+<circle cx="230" cy="310" r="3.2" fill="#243b53"/>
+<circle cx="230" cy="230" r="3.2" fill="#c3ccd6"/>
+<circle cx="230" cy="150" r="3.2" fill="#c3ccd6"/>
+<circle cx="230" cy="70" r="3.2" fill="#c3ccd6"/>
+<circle cx="310" cy="390" r="3.2" fill="#c3ccd6"/>
+<circle cx="310" cy="310" r="3.2" fill="#c3ccd6"/>
+<circle cx="310" cy="230" r="3.2" fill="#c3ccd6"/>
+<circle cx="310" cy="150" r="3.2" fill="#c3ccd6"/>
+<circle cx="310" cy="70" r="3.2" fill="#c3ccd6"/>
+<circle cx="390" cy="390" r="3.2" fill="#c3ccd6"/>
+<circle cx="390" cy="310" r="3.2" fill="#c3ccd6"/>
+<circle cx="390" cy="230" r="3.2" fill="#c3ccd6"/>
+<circle cx="390" cy="150" r="3.2" fill="#c3ccd6"/>
+<circle cx="390" cy="70" r="3.2" fill="#c3ccd6"/>
+<circle cx="250.0" cy="290.0" r="6" fill="none" stroke="#d98a00" stroke-width="2"/>
+<text x="260.0" y="284.0" fill="#7a4d00">N0: (2,25; 1,25)</text>
+<circle cx="230" cy="270.0" r="5" fill="none" stroke="#7a3fb0" stroke-width="2"/>
+<text x="222" y="261.0" text-anchor="end" fill="#7a3fb0">N1: (2; 1,5)</text>
+<circle cx="190.0" cy="230" r="5" fill="none" stroke="#0f8a5f" stroke-width="2"/>
+<text x="182.0" y="221" text-anchor="end" fill="#0f8a5f">N4: (1,5; 2)</text>
+<circle cx="230" cy="310" r="7" fill="#0f8a5f" fill-opacity="0.25" stroke="#0f8a5f" stroke-width="2"/>
+<text x="218" y="330" text-anchor="end" fill="#0f8a5f" font-weight="bold">N3: (2; 1) óptimo entero</text>
+<line x1="70" y1="390" x2="446.0" y2="390" stroke="#102a43" stroke-width="1.5"/>
+<line x1="70" y1="390" x2="70" y2="38.0" stroke="#102a43" stroke-width="1.5"/>
+<text x="446.0" y="420" text-anchor="end" fill="#102a43">x₁ = x[R1,A1] (kits a la zona alta)</text>
+<text x="20" y="30.0" fill="#102a43">x₂ = x[R2,A1] (kits a la zona media)</text>
+<rect x="70" y="448" width="14" height="10" fill="#2374d8" fill-opacity="0.16" stroke="#2374d8"/>
+<text x="92" y="457" fill="#102a43">Región de la relajación (N0)</text>
+<line x1="70" y1="476" x2="84" y2="476" stroke="#7a3fb0" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="92" y="480" fill="#102a43">Región de N1 (x₁ ≤ 2)</text>
+<line x1="290" y1="453" x2="304" y2="453" stroke="#d98a00" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="312" y="457" fill="#102a43">2x₁ + x₂ = 5,75 (cota de la raíz)</text>
+<line x1="290" y1="476" x2="304" y2="476" stroke="#d98a00" stroke-width="1.5"/>
+<text x="312" y="480" fill="#102a43">2x₁ + x₂ = 5 (óptimo entero)</text>
+<circle cx="77" cy="500" r="3.2" fill="#243b53"/><text x="92" y="504" fill="#102a43">Punto entero factible</text>
+<circle cx="297" cy="500" r="3.2" fill="#c3ccd6"/><text x="312" y="504" fill="#102a43">Punto entero infactible</text>
+<text x="70" y="528" fill="#486581">F = (2x₁ + x₂) / 12. Los faltantes u = 4 − x quedan determinados por x.</text>
+</svg>

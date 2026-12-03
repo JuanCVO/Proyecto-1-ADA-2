@@ -1,0 +1,702 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "scipy": "1.15.3",
+    "platform": "Windows 11 (AMD64)",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD"
+  },
+  "repeats": 5,
+  "time_limit": 120,
+  "instances": [
+    {
+      "label": "Reducida (B&B)",
+      "file": "reducida_branch_and_bound.json",
+      "size": {
+        "centers": 1,
+        "active_centers": 1,
+        "zones": 2,
+        "aid_types": 1,
+        "routes": 2,
+        "usable_routes": 2
+      },
+      "load_unit": "kg",
+      "currency": "COP",
+      "budget": null,
+      "status": "Optimal",
+      "model": {
+        "variable_count": 4,
+        "integer_variable_count": 4,
+        "constraint_count": 6,
+        "cost_constraint_count": 7,
+        "solve_time_seconds": 0.0013382000001911365,
+        "coverage_time_seconds": 0.0007035000003270397,
+        "cost_time_seconds": 0.0006346999998640968,
+        "mip_rel_gap": 0,
+        "coverage_mip_nodes": 1,
+        "cost_mip_nodes": 0
+      },
+      "times": {
+        "pipeline": 0.00162529999988692,
+        "solver": 0.0013382000001911365,
+        "coverage": 0.0007035000003270397,
+        "cost": 0.0006346999998640968
+      },
+      "objective_value": 0.41666666666666663,
+      "global_coverage": 0.375,
+      "transport_cost": 6.0,
+      "routes_used": 2,
+      "lp": {
+        "objective_value": 0.47916666666666663,
+        "times": {
+          "pipeline": 0.0014343000002554618,
+          "solver": 0.0011621000003287918,
+          "coverage": 0.0005387000001064735,
+          "cost": 0.0006169000002955727
+        }
+      },
+      "demand": {
+        "demand_by_aid": {
+          "A1": 8.0
+        },
+        "delivered_by_aid": {
+          "A1": 3.0
+        },
+        "unmet_by_aid": {
+          "A1": 5.0
+        },
+        "demand_load": 16.0,
+        "unmet_load": 10.0,
+        "load_coverage": 0.375,
+        "unmet_pairs": 2
+      },
+      "aid_names": {
+        "A1": "Kit"
+      }
+    },
+    {
+      "label": "Pequeña",
+      "file": "pequena.json",
+      "size": {
+        "centers": 2,
+        "active_centers": 2,
+        "zones": 4,
+        "aid_types": 3,
+        "routes": 8,
+        "usable_routes": 7
+      },
+      "load_unit": "UCE",
+      "currency": "COP",
+      "budget": null,
+      "status": "Optimal",
+      "model": {
+        "variable_count": 33,
+        "integer_variable_count": 22,
+        "constraint_count": 27,
+        "cost_constraint_count": 28,
+        "solve_time_seconds": 0.0019130000000586733,
+        "coverage_time_seconds": 0.0008843000000524626,
+        "cost_time_seconds": 0.0010287000000062108,
+        "mip_rel_gap": 0,
+        "coverage_mip_nodes": 1,
+        "cost_mip_nodes": 1
+      },
+      "times": {
+        "pipeline": 0.0023747000000184926,
+        "solver": 0.0019594999998844287,
+        "coverage": 0.0009473999998590443,
+        "cost": 0.0010287000000062108
+      },
+      "objective_value": 0.7414754043910052,
+      "global_coverage": 0.6180514189859984,
+      "transport_cost": 323999.99999999977,
+      "routes_used": 5,
+      "lp": {
+        "objective_value": 0.7414754043910055,
+        "times": {
+          "pipeline": 0.0020594000002347457,
+          "solver": 0.0016722000000299886,
+          "coverage": 0.0007669000001442328,
+          "cost": 0.000895800000307645
+        }
+      },
+      "demand": {
+        "demand_by_aid": {
+          "A1": 325.0,
+          "A2": 107.0,
+          "A3": 70.0
+        },
+        "delivered_by_aid": {
+          "A1": 164.99999999999991,
+          "A2": 60.0,
+          "A3": 55.0
+        },
+        "unmet_by_aid": {
+          "A1": 160.00000000000009,
+          "A2": 47.0,
+          "A3": 15.0
+        },
+        "demand_load": 502.0,
+        "unmet_load": 222.00000000000009,
+        "load_coverage": 0.5577689243027887,
+        "unmet_pairs": 9
+      },
+      "aid_names": {
+        "A1": "Agua",
+        "A2": "Kit de mercado",
+        "A3": "Kit de aseo"
+      }
+    },
+    {
+      "label": "Mediana",
+      "file": "mediana.json",
+      "size": {
+        "centers": 5,
+        "active_centers": 4,
+        "zones": 10,
+        "aid_types": 5,
+        "routes": 26,
+        "usable_routes": 21
+      },
+      "load_unit": "kg",
+      "currency": "COP",
+      "budget": 90000.0,
+      "status": "Optimal",
+      "model": {
+        "variable_count": 155,
+        "integer_variable_count": 124,
+        "constraint_count": 100,
+        "cost_constraint_count": 101,
+        "solve_time_seconds": 0.020111300000280607,
+        "coverage_time_seconds": 0.014290000000073633,
+        "cost_time_seconds": 0.005821300000206975,
+        "mip_rel_gap": 0,
+        "coverage_mip_nodes": 1,
+        "cost_mip_nodes": 1
+      },
+      "times": {
+        "pipeline": 0.022904599999947095,
+        "solver": 0.020866999999725522,
+        "coverage": 0.014843099999779952,
+        "cost": 0.006064300000161893
+      },
+      "objective_value": 0.8202870536799582,
+      "global_coverage": 0.7070900946815136,
+      "transport_cost": 90000.0,
+      "routes_used": 14,
+      "lp": {
+        "objective_value": 0.8202870536799582,
+        "times": {
+          "pipeline": 0.004572999999709282,
+          "solver": 0.003627099999903294,
+          "coverage": 0.0017785999998523039,
+          "cost": 0.0018500999999560008
+        }
+      },
+      "demand": {
+        "demand_by_aid": {
+          "A1": 617.0,
+          "A2": 93.0,
+          "A3": 96.0,
+          "A4": 65.0,
+          "A5": 49.0
+        },
+        "delivered_by_aid": {
+          "A1": 226.85,
+          "A2": 63.0,
+          "A3": 78.0,
+          "A4": 56.0,
+          "A5": 40.0
+        },
+        "unmet_by_aid": {
+          "A1": 390.15,
+          "A2": 30.0,
+          "A3": 18.0,
+          "A4": 9.0,
+          "A5": 9.0
+        },
+        "demand_load": 1474.0,
+        "unmet_load": 591.15,
+        "load_coverage": 0.5989484396200815,
+        "unmet_pairs": 19
+      },
+      "aid_names": {
+        "A1": "Agua",
+        "A2": "Kit de mercado",
+        "A3": "Kit de aseo",
+        "A4": "Kit de descanso",
+        "A5": "Kit para primera infancia"
+      }
+    },
+    {
+      "label": "Grande",
+      "file": "grande.json",
+      "size": {
+        "centers": 10,
+        "active_centers": 9,
+        "zones": 25,
+        "aid_types": 7,
+        "routes": 122,
+        "usable_routes": 100
+      },
+      "load_unit": "kg",
+      "currency": "COP",
+      "budget": 360000.0,
+      "status": "Optimal",
+      "model": {
+        "variable_count": 875,
+        "integer_variable_count": 750,
+        "constraint_count": 350,
+        "cost_constraint_count": 351,
+        "solve_time_seconds": 0.13442540000005465,
+        "coverage_time_seconds": 0.09767280000005485,
+        "cost_time_seconds": 0.0367525999999998,
+        "mip_rel_gap": 0,
+        "coverage_mip_nodes": 1,
+        "cost_mip_nodes": 1
+      },
+      "times": {
+        "pipeline": 0.15033949999997276,
+        "solver": 0.14542889999984254,
+        "coverage": 0.10368359999984023,
+        "cost": 0.03905819999999949
+      },
+      "objective_value": 0.8405669409576941,
+      "global_coverage": 0.7519127170052203,
+      "transport_cost": 360000.0,
+      "routes_used": 45,
+      "lp": {
+        "objective_value": 0.8405698788535143,
+        "times": {
+          "pipeline": 0.021906200000103127,
+          "solver": 0.01828700000032768,
+          "coverage": 0.009067700000287005,
+          "cost": 0.009300199999870529
+        }
+      },
+      "demand": {
+        "demand_by_aid": {
+          "A1": 3242.0,
+          "A2": 354.0,
+          "A3": 427.0,
+          "A4": 172.0,
+          "A5": 267.0,
+          "A6": 142.0,
+          "A7": 131.0
+        },
+        "delivered_by_aid": {
+          "A1": 1042.1764705882354,
+          "A2": 249.0,
+          "A3": 400.0,
+          "A4": 110.0,
+          "A5": 240.0,
+          "A6": 142.0,
+          "A7": 100.0
+        },
+        "unmet_by_aid": {
+          "A1": 2199.823529411765,
+          "A2": 105.0,
+          "A3": 27.0,
+          "A4": 62.0,
+          "A5": 27.0,
+          "A6": 0.0,
+          "A7": 31.0
+        },
+        "demand_load": 7309.5,
+        "unmet_load": 2987.323529411765,
+        "load_coverage": 0.5913094562676291,
+        "unmet_pairs": 51
+      },
+      "aid_names": {
+        "A1": "Agua",
+        "A2": "Kit de mercado",
+        "A3": "Kit de aseo",
+        "A4": "Kit de cocina",
+        "A5": "Kit de descanso",
+        "A6": "Kit para primera infancia",
+        "A7": "Botiquín básico"
+      }
+    }
+  ],
+  "scaling": [
+    {
+      "size": {
+        "centers": 5,
+        "active_centers": 4,
+        "zones": 12,
+        "aid_types": 5,
+        "routes": 35,
+        "usable_routes": 24
+      },
+      "build_seconds": 0.00044439999965106836,
+      "variables": 180,
+      "integer_variables": 144,
+      "constraints": 110,
+      "nonzeros": 552,
+      "runs": {
+        "0.0": {
+          "status": "Optimal",
+          "coverage_status": "Optimal",
+          "cost_status": "Optimal",
+          "objective_value": 0.8233175273744759,
+          "transport_cost": 254305.00000000035,
+          "model": {
+            "variable_count": 180,
+            "integer_variable_count": 144,
+            "constraint_count": 110,
+            "cost_constraint_count": 111,
+            "solve_time_seconds": 0.1263214999999036,
+            "coverage_time_seconds": 0.10578099999975166,
+            "cost_time_seconds": 0.02054050000015195,
+            "mip_rel_gap": 0.0,
+            "coverage_mip_nodes": 1,
+            "cost_mip_nodes": 1
+          },
+          "times": {
+            "pipeline": 0.1279477000002771,
+            "solver": 0.1263214999999036,
+            "coverage": 0.10578099999975166,
+            "cost": 0.02054050000015195
+          }
+        },
+        "0.0001": {
+          "status": "Optimal",
+          "coverage_status": "Optimal",
+          "cost_status": "Optimal",
+          "objective_value": 0.8233175273744759,
+          "transport_cost": 254305.00000000035,
+          "model": {
+            "variable_count": 180,
+            "integer_variable_count": 144,
+            "constraint_count": 110,
+            "cost_constraint_count": 111,
+            "solve_time_seconds": 0.121404700000312,
+            "coverage_time_seconds": 0.1042264000002433,
+            "cost_time_seconds": 0.017178300000068703,
+            "mip_rel_gap": 0.0001,
+            "coverage_mip_nodes": 1,
+            "cost_mip_nodes": 1
+          },
+          "times": {
+            "pipeline": 0.12308290000009947,
+            "solver": 0.121404700000312,
+            "coverage": 0.1042264000002433,
+            "cost": 0.017178300000068703
+          }
+        }
+      },
+      "lp": {
+        "objective_value": 0.8233175273744759,
+        "times": {
+          "pipeline": 0.005672000000231492,
+          "solver": 0.004733899999791902,
+          "coverage": 0.002223599999979342,
+          "cost": 0.0025102999998125597
+        }
+      }
+    },
+    {
+      "size": {
+        "centers": 10,
+        "active_centers": 9,
+        "zones": 25,
+        "aid_types": 7,
+        "routes": 122,
+        "usable_routes": 99
+      },
+      "build_seconds": 0.001641700000163837,
+      "variables": 868,
+      "integer_variables": 744,
+      "constraints": 348,
+      "nonzeros": 2969,
+      "runs": {
+        "0.0": {
+          "status": "Optimal",
+          "coverage_status": "Optimal",
+          "cost_status": "Optimal",
+          "objective_value": 0.8344183720404924,
+          "transport_cost": 401687.49999999936,
+          "model": {
+            "variable_count": 868,
+            "integer_variable_count": 744,
+            "constraint_count": 348,
+            "cost_constraint_count": 349,
+            "solve_time_seconds": 0.4797641999998632,
+            "coverage_time_seconds": 0.4156772999999703,
+            "cost_time_seconds": 0.06408689999989292,
+            "mip_rel_gap": 0.0,
+            "coverage_mip_nodes": 1,
+            "cost_mip_nodes": 1
+          },
+          "times": {
+            "pipeline": 0.4842653999999129,
+            "solver": 0.4797641999998632,
+            "coverage": 0.4156772999999703,
+            "cost": 0.06408689999989292
+          }
+        },
+        "0.0001": {
+          "status": "Optimal",
+          "coverage_status": "Optimal",
+          "cost_status": "Optimal",
+          "objective_value": 0.8344183720404924,
+          "transport_cost": 401687.49999999936,
+          "model": {
+            "variable_count": 868,
+            "integer_variable_count": 744,
+            "constraint_count": 348,
+            "cost_constraint_count": 349,
+            "solve_time_seconds": 0.47811170000022685,
+            "coverage_time_seconds": 0.41570720000026995,
+            "cost_time_seconds": 0.0624044999999569,
+            "mip_rel_gap": 0.0001,
+            "coverage_mip_nodes": 1,
+            "cost_mip_nodes": 1
+          },
+          "times": {
+            "pipeline": 0.4823845999999321,
+            "solver": 0.47811170000022685,
+            "coverage": 0.41570720000026995,
+            "cost": 0.0624044999999569
+          }
+        }
+      },
+      "lp": {
+        "objective_value": 0.8344183720404925,
+        "times": {
+          "pipeline": 0.028559000000313972,
+          "solver": 0.024858999999651132,
+          "coverage": 0.014919699999609293,
+          "cost": 0.00993930000004184
+        }
+      }
+    },
+    {
+      "size": {
+        "centers": 15,
+        "active_centers": 14,
+        "zones": 50,
+        "aid_types": 8,
+        "routes": 382,
+        "usable_routes": 322
+      },
+      "build_seconds": 0.005208099999890692,
+      "variables": 2976,
+      "integer_variables": 2604,
+      "constraints": 850,
+      "nonzeros": 10753,
+      "runs": {
+        "0.0": {
+          "status": "Optimal",
+          "coverage_status": "Optimal",
+          "cost_status": "Optimal",
+          "objective_value": 0.8379022239155798,
+          "transport_cost": 727592.4999999986,
+          "model": {
+            "variable_count": 2976,
+            "integer_variable_count": 2604,
+            "constraint_count": 850,
+            "cost_constraint_count": 851,
+            "solve_time_seconds": 4.105131600000277,
+            "coverage_time_seconds": 1.1258456000000479,
+            "cost_time_seconds": 2.9792860000002293,
+            "mip_rel_gap": 0.0,
+            "coverage_mip_nodes": 1,
+            "cost_mip_nodes": 1
+          },
+          "times": {
+            "pipeline": 4.117065900000398,
+            "solver": 4.105131600000277,
+            "coverage": 1.1258456000000479,
+            "cost": 2.9792860000002293
+          }
+        },
+        "0.0001": {
+          "status": "Optimal",
+          "coverage_status": "Optimal",
+          "cost_status": "Optimal",
+          "objective_value": 0.8379022239155799,
+          "transport_cost": 727597.499999999,
+          "model": {
+            "variable_count": 2976,
+            "integer_variable_count": 2604,
+            "constraint_count": 850,
+            "cost_constraint_count": 851,
+            "solve_time_seconds": 3.7175038000000313,
+            "coverage_time_seconds": 1.1157063999999082,
+            "cost_time_seconds": 2.601797400000123,
+            "mip_rel_gap": 0.0001,
+            "coverage_mip_nodes": 1,
+            "cost_mip_nodes": 1
+          },
+          "times": {
+            "pipeline": 3.7289216999997734,
+            "solver": 3.7175038000000313,
+            "coverage": 1.1157063999999082,
+            "cost": 2.601797400000123
+          }
+        }
+      },
+      "lp": {
+        "objective_value": 0.8379022239155797,
+        "times": {
+          "pipeline": 0.1475340000001779,
+          "solver": 0.1361576999997851,
+          "coverage": 0.07597619999978633,
+          "cost": 0.06018149999999878
+        }
+      }
+    },
+    {
+      "size": {
+        "centers": 20,
+        "active_centers": 19,
+        "zones": 100,
+        "aid_types": 8,
+        "routes": 923,
+        "usable_routes": 791
+      },
+      "build_seconds": 0.013217800000347779,
+      "variables": 7128,
+      "integer_variables": 6237,
+      "constraints": 1764,
+      "nonzeros": 26200,
+      "runs": {
+        "0.0": {
+          "status": "Optimal",
+          "coverage_status": "Optimal",
+          "cost_status": "Optimal",
+          "objective_value": 0.8905536878238807,
+          "transport_cost": 1251492.4999999916,
+          "model": {
+            "variable_count": 7128,
+            "integer_variable_count": 6237,
+            "constraint_count": 1764,
+            "cost_constraint_count": 1765,
+            "solve_time_seconds": 36.04594370000041,
+            "coverage_time_seconds": 8.396039400000063,
+            "cost_time_seconds": 27.649904300000344,
+            "mip_rel_gap": 0.0,
+            "coverage_mip_nodes": 2163,
+            "cost_mip_nodes": 2655
+          },
+          "times": {
+            "pipeline": 36.073781300000064,
+            "solver": 36.04594370000041,
+            "coverage": 8.396039400000063,
+            "cost": 27.649904300000344
+          }
+        },
+        "0.0001": {
+          "status": "Optimal",
+          "coverage_status": "Optimal",
+          "cost_status": "Optimal",
+          "objective_value": 0.8905214644081995,
+          "transport_cost": 1251200.5835156792,
+          "model": {
+            "variable_count": 7128,
+            "integer_variable_count": 6237,
+            "constraint_count": 1764,
+            "cost_constraint_count": 1765,
+            "solve_time_seconds": 27.540213499999936,
+            "coverage_time_seconds": 7.879132900000059,
+            "cost_time_seconds": 19.661080599999877,
+            "mip_rel_gap": 0.0001,
+            "coverage_mip_nodes": 2162,
+            "cost_mip_nodes": 1
+          },
+          "times": {
+            "pipeline": 27.56956850000006,
+            "solver": 27.540213499999936,
+            "coverage": 7.879132900000059,
+            "cost": 19.661080599999877
+          }
+        }
+      },
+      "lp": {
+        "objective_value": 0.8905536878238808,
+        "times": {
+          "pipeline": 0.8532405000000836,
+          "solver": 0.829434400000082,
+          "coverage": 0.5617857000002004,
+          "cost": 0.2676486999998815
+        }
+      }
+    },
+    {
+      "size": {
+        "centers": 30,
+        "active_centers": 29,
+        "zones": 200,
+        "aid_types": 8,
+        "routes": 2701,
+        "usable_routes": 2356
+      },
+      "build_seconds": 0.04658159999962663,
+      "variables": 20448,
+      "integer_variables": 17892,
+      "constraints": 4219,
+      "nonzeros": 77159,
+      "runs": {
+        "0.0": {
+          "status": "Optimal",
+          "coverage_status": "Optimal",
+          "cost_status": "Optimal",
+          "objective_value": 0.8332836438893587,
+          "transport_cost": 2086435.0000000254,
+          "model": {
+            "variable_count": 20448,
+            "integer_variable_count": 17892,
+            "constraint_count": 4219,
+            "cost_constraint_count": 4220,
+            "solve_time_seconds": 90.44883859999936,
+            "coverage_time_seconds": 4.301695599999675,
+            "cost_time_seconds": 86.14714299999969,
+            "mip_rel_gap": 0.0,
+            "coverage_mip_nodes": 1,
+            "cost_mip_nodes": 5389
+          },
+          "times": {
+            "pipeline": 90.5248459999998,
+            "solver": 90.44883859999936,
+            "coverage": 4.301695599999675,
+            "cost": 86.14714299999969
+          }
+        },
+        "0.0001": {
+          "status": "Optimal",
+          "coverage_status": "Optimal",
+          "cost_status": "Optimal",
+          "objective_value": 0.8332071351239447,
+          "transport_cost": 2083650.091937851,
+          "model": {
+            "variable_count": 20448,
+            "integer_variable_count": 17892,
+            "constraint_count": 4219,
+            "cost_constraint_count": 4220,
+            "solve_time_seconds": 93.5731568000001,
+            "coverage_time_seconds": 2.13677830000006,
+            "cost_time_seconds": 91.43637850000005,
+            "mip_rel_gap": 0.0001,
+            "coverage_mip_nodes": 1,
+            "cost_mip_nodes": 1
+          },
+          "times": {
+            "pipeline": 93.64739389999977,
+            "solver": 93.5731568000001,
+            "coverage": 2.13677830000006,
+            "cost": 91.43637850000005
+          }
+        }
+      },
+      "lp": {
+        "objective_value": 0.8332836438893826,
+        "times": {
+          "pipeline": 2.0017509000003884,
+          "solver": 1.9375288999999611,
+          "coverage": 0.14221169999973426,
+          "cost": 1.7953172000002269
+        }
+      }
+    }
+  ]
+}

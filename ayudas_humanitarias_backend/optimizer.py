@@ -26,6 +26,12 @@ def check_maximum(actual: float, maximum: float, label: str):
         raise RuntimeError(f"La solución supera el límite de {label}")
 
 
+def node_count(solution, relax: bool) -> int | None:
+    """Nodos de Branch and Bound que HiGHS exploró en una etapa entera."""
+    nodes = getattr(solution, "mip_node_count", None)
+    return None if relax or nodes is None else int(nodes)
+
+
 def mean(values: list[float]) -> float | None:
     return fsum(values) / len(values) if values else None
 
@@ -146,12 +152,18 @@ def interpret_solution(scenario: Scenario, model: Model, values, relax: bool) ->
     }
 
 
-def optimize(scenario: Scenario, *, relax: bool = False, time_limit: float = 30) -> dict:
+def optimize(
+    scenario: Scenario, *, relax: bool = False, time_limit: float = 30, mip_rel_gap: float = 0,
+) -> dict:
+    """Resuelve las dos etapas. Con mip_rel_gap > 0, "Optimal" significa óptimo
+    dentro de esa brecha relativa; el valor por defecto exige el óptimo exacto."""
     if not isfinite(time_limit) or time_limit <= 0:
         raise ValueError("El límite de tiempo por etapa debe ser positivo y finito")
+    if not isfinite(mip_rel_gap) or not 0 <= mip_rel_gap < 1:
+        raise ValueError("La brecha relativa debe estar en el intervalo [0, 1)")
 
     model = build_model(scenario)
-    options = {"time_limit": time_limit, "mip_rel_gap": 0}
+    options = {"time_limit": time_limit, "mip_rel_gap": mip_rel_gap}
     integrality = None if relax else model.integrality
     stats = {
         "variable_count": len(model.cost),
@@ -159,6 +171,11 @@ def optimize(scenario: Scenario, *, relax: bool = False, time_limit: float = 30)
         "constraint_count": model.constraints.A.shape[0],
         "cost_constraint_count": None,
         "solve_time_seconds": 0.0,
+        "coverage_time_seconds": 0.0,
+        "cost_time_seconds": None,
+        "mip_rel_gap": None if relax else mip_rel_gap,
+        "coverage_mip_nodes": None,
+        "cost_mip_nodes": None,
     }
     result = {
         "currency": scenario.currency, "load_unit": scenario.loadUnit,
@@ -172,7 +189,8 @@ def optimize(scenario: Scenario, *, relax: bool = False, time_limit: float = 30)
     coverage = milp(
         -model.coverage, integrality=integrality, constraints=model.constraints, options=options,
     )
-    stats["solve_time_seconds"] = perf_counter() - start
+    stats["solve_time_seconds"] = stats["coverage_time_seconds"] = perf_counter() - start
+    stats["coverage_mip_nodes"] = node_count(coverage, relax)
     result["coverage_status"] = STATUSES[coverage.status]
     if coverage.x is None:
         return {**result, "status": result["coverage_status"], "verified": False}
@@ -190,12 +208,16 @@ def optimize(scenario: Scenario, *, relax: bool = False, time_limit: float = 30)
                 model.cost, integrality=integrality,
                 constraints=(model.constraints, coverage_floor), options=options,
             )
-            stats["solve_time_seconds"] += perf_counter() - start
+            stats["cost_time_seconds"] = perf_counter() - start
+            stats["solve_time_seconds"] += stats["cost_time_seconds"]
+            stats["cost_mip_nodes"] = node_count(cost, relax)
             result["cost_status"] = STATUSES[cost.status]
             if cost.x is not None:
                 candidate = interpret_solution(scenario, model, cost.x, relax)
-                if not close(candidate["objective_value"], best_score):
-                    raise RuntimeError("La etapa de costo alteró la cobertura óptima")
+                if candidate["objective_value"] < best_score and not close(
+                    candidate["objective_value"], best_score
+                ):
+                    raise RuntimeError("La etapa de costo redujo la cobertura óptima")
                 if candidate["transport_cost"] <= chosen["transport_cost"]:
                     chosen = candidate
             if cost.status != 0:
