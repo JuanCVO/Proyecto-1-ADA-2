@@ -49,6 +49,21 @@ function ResultTable({ title, columns, rows, empty }) {
   </section>;
 }
 
+function stageTime(seconds) {
+  return seconds == null ? "—" : `${number.format(seconds)} s`;
+}
+
+function exportResults(result, scenario) {
+  const payload = { scenarioName: scenario.scenarioName ?? null, result };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "resultados_optimizacion.json";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 function SolverDetails({ result }) {
   const model = result.model;
   return <section className="panel">
@@ -61,6 +76,8 @@ function SolverDetails({ result }) {
       <div><dt>Restricciones de cobertura</dt><dd>{number.format(model.constraint_count)}</dd></div>
       <div><dt>Restricciones de costo</dt><dd>{model.cost_constraint_count ?? "—"}</dd></div>
       <div><dt>Tiempo del solver</dt><dd>{number.format(model.solve_time_seconds)} s</dd></div>
+      <div><dt>Tiempo cobertura / costo</dt><dd>{stageTime(model.coverage_time_seconds)} / {stageTime(model.cost_time_seconds)}</dd></div>
+      <div><dt>Nodos B&amp;B cobertura / costo</dt><dd>{model.coverage_mip_nodes ?? "—"} / {model.cost_mip_nodes ?? "—"}</dd></div>
     </dl>
   </section>;
 }
@@ -78,8 +95,9 @@ export default function OptimizationResults({ optimization, currentScenario, bus
 
   const { result, scenario } = optimization;
   return <div className="content result-view">
-    <div className="section-intro">
+    <div className="section-intro result-heading">
       <h2>{scenario.scenarioName || "Escenario optimizado"}</h2>
+      <button className="btn btn-light" onClick={() => exportResults(result, scenario)}>Exportar resultados (JSON)</button>
     </div>
     {scenario !== currentScenario && <p className="result-note" role="status">
       Estos resultados corresponden a una versión anterior del escenario. Vuelve a optimizar para actualizarlos.
@@ -120,6 +138,17 @@ function DistributionDetails({ result, scenario }) {
   const shortages = new Map(result.unmet_demand.map(row => [
     pairKey(row.zone_id, row.aid_id), row.quantity
   ]));
+  const loadByCenter = new Map();
+  for (const route of result.routes_used) {
+    loadByCenter.set(route.center_id, (loadByCenter.get(route.center_id) ?? 0) + route.load);
+  }
+  const byAid = new Map(scenario.aidTypes.map(aid => [aid.id, { demand: 0, delivered: 0 }]));
+  for (const row of result.receipts) {
+    const totals = byAid.get(row.aid_id) ?? { demand: 0, delivered: 0 };
+    totals.demand += row.demand;
+    totals.delivered += row.quantity;
+    byAid.set(row.aid_id, totals);
+  }
 
   return <>
     <div className="two-col result-charts">
@@ -130,6 +159,25 @@ function DistributionDetails({ result, scenario }) {
         id: row.aid_id, name: aidName(row.aid_id), coverage: row.coverage
       }))} />
     </div>
+    <ResultTable title="Demanda atendida y no atendida por tipo de ayuda"
+      columns={["Tipo de ayuda", "Demandado", "Atendido", "No atendido", "Cobertura"]}
+      empty="Sin datos de demanda."
+      rows={[...byAid].map(([id, totals]) => [
+        id, aidName(id), quantity(totals.demand, id), quantity(totals.delivered, id),
+        quantity(Math.max(0, totals.demand - totals.delivered), id),
+        formatCoverage(totals.demand ? totals.delivered / totals.demand : null)
+      ])}
+    />
+    <CoverageChart title={`Uso de la capacidad de despacho (${result.load_unit})`}
+      items={scenario.centers.filter(center => center.active).map(center => {
+        const capacity = Number(center.dispatchCapacity);
+        const load = loadByCenter.get(center.id) ?? 0;
+        return {
+          id: center.id,
+          name: `${center.name} · ${number.format(load)} de ${number.format(capacity)}`,
+          coverage: capacity > 0 ? Math.min(1, load / capacity) : null
+        };
+      })} />
     <ResultTable title="Demanda y entregas por zona"
       columns={["Zona", "Tipo de ayuda", "Demandado", "Atendido", "Pendiente"]}
       empty="Sin datos de demanda."

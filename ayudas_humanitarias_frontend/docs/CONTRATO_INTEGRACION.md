@@ -25,6 +25,8 @@
 | `receipts`, `unmet_demand` | Cantidad recibida y demanda por zona y ayuda, y lista de faltantes positivos. |
 | `routes_used`, `transport_cost` | Carga y costo por ruta utilizada, y costo total. |
 | `remaining_inventory` | Cantidad restante por centro y ayuda, incluidos los centros inactivos. |
-| `model` | Número total de variables, variables enteras, restricciones por etapa y tiempo de ejecución del solver. |
+| `model` | Número total de variables, variables enteras, restricciones por etapa y tiempo de ejecución del solver. También incluye el tiempo de cada etapa (`coverage_time_seconds`, `cost_time_seconds`), la brecha relativa solicitada (`mip_rel_gap`) y los nodos de Branch and Bound que exploró HiGHS en cada etapa (`coverage_mip_nodes`, `cost_mip_nodes`). |
 
-Los datos inválidos generan una respuesta HTTP 422 con el detalle de validación. En desarrollo local, el endpoint permite solicitudes de la interfaz en `localhost` o `127.0.0.1`.
+Los datos inválidos generan una respuesta HTTP 422 en la que `detail` es la lista de errores de Pydantic, con su ubicación (`loc`) y tipo (`type`). Las reglas del escenario, como una referencia inexistente o una reserva mayor que el inventario, aparecen con tipo `value_error` y un mensaje que describe la regla incumplida. El frontend traduce ambos casos a mensajes en español con el nombre del centro, la zona o la ruta afectada. Si la solución del solver no supera la verificación posterior, la API responde HTTP 500 con el motivo en `detail`.
+
+`GET /health` responde `{"status": "ok"}` y sirve para comprobar que el backend está en ejecución. En desarrollo local, la API permite solicitudes de la interfaz en `localhost` o `127.0.0.1`.

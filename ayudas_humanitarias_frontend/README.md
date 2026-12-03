@@ -1,6 +1,10 @@
-# HumanAid — Frontend de gestión de escenarios
+# AyudaOptima — Frontend de gestión de escenarios
 
 Interfaz web para registrar y validar escenarios de distribución de ayudas humanitarias.
+
+El diseño usa una barra lateral flotante, búsqueda de centros, zonas y rutas, filtros por categoría y una barra inferior para ejecutar el modelo, consultar resultados y guardar. Los formularios de edición se abren desde la navegación o desde las filas del escenario. Las estrellas solo destacan elementos en la vista; no alteran las prioridades del modelo.
+
+El fondo se incluye localmente en `public/landscape.jpg`: [fotografía de Ansgar Scheffold en Unsplash](https://unsplash.com/photos/D61_1ALwLQI). El botón de imagen de la barra lateral permite alternar con un fondo liso.
 
 ## Tecnologías
 

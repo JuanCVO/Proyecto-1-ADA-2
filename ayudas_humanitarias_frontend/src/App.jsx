@@ -1,29 +1,12 @@
 import React, { useMemo, useRef, useState } from "react";
-import {
-  Activity, BarChart3, Boxes, Building2, ChevronRight, CircleAlert, Download, FileJson,
-  FileUp, HeartHandshake, LayoutDashboard, MapPin, Package, Plus, Route,
-  Save, Send, ShieldCheck, Trash2, Truck, Upload, X
-} from "lucide-react";
+import { CircleAlert, Download, FileUp, Package, Plus, ShieldCheck, Trash2, Upload } from "lucide-react";
 import { sampleScenario } from "./data/sampleScenario";
 import { validateScenario } from "./utils/validation";
 import { sendScenarioToBackend } from "./services/api";
 import OptimizationResults from "./components/OptimizationResults";
+import Workspace from "./components/Workspace";
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
-const nav = [
-  ["dashboard", "Resumen", LayoutDashboard],
-  ["centers", "Centros", Building2],
-  ["aid", "Tipos de ayuda", Package],
-  ["zones", "Zonas y demandas", MapPin],
-  ["routes", "Rutas", Route],
-  ["scenario", "Escenarios", FileJson],
-  ["results", "Resultados", BarChart3]
-];
-
-function Stat({ label, value, hint, icon: Icon }) {
-  return <div className="stat"><div className="stat-top"><span>{label}</span><Icon size={19}/></div><strong>{value}</strong><small>{hint}</small></div>;
-}
-
 function Field({ label, children }) {
   return <label className="field"><span>{label}</span>{children}</label>;
 }
@@ -32,7 +15,12 @@ export default function App() {
   const [scenario, setScenario] = useState(() => {
     try {
       const saved = localStorage.getItem("humanAidScenario");
-      return saved ? JSON.parse(saved) : clone(sampleScenario);
+      const parsed = saved ? JSON.parse(saved) : null;
+      if (parsed && ["aidTypes", "priorities", "centers", "zones", "routes"].every(key => Array.isArray(parsed[key]))) {
+        validateScenario(parsed);
+        return parsed;
+      }
+      return clone(sampleScenario);
     } catch {
       return clone(sampleScenario);
     }
@@ -45,14 +33,21 @@ export default function App() {
 
   const update = (key, value) => setScenario(prev => ({ ...prev, [key]: value }));
   const persist = () => {
-    localStorage.setItem("humanAidScenario", JSON.stringify(scenario));
-    setNotice({ type: "success", text: "Escenario guardado en este navegador." });
+    try {
+      localStorage.setItem("humanAidScenario", JSON.stringify(scenario));
+      setNotice({ type: "success", text: "Escenario guardado en este navegador." });
+    } catch {
+      setNotice({ type: "error", text: "No se pudo guardar en este navegador. Puedes exportar el escenario desde Gestionar archivos." });
+    }
   };
   const errors = useMemo(() => validateScenario(scenario), [scenario]);
-  const activeCenters = scenario.centers.filter(c => c.active).length;
-  const totalPopulation = scenario.zones.reduce((sum, z) => sum + Number(z.population || 0), 0);
-  const demandCount = scenario.zones.reduce((sum, z) => sum + Object.values(z.demand || {}).reduce((a,b) => a + Number(b || 0), 0), 0);
-  const blocked = scenario.routes.filter(r => !r.available).length;
+  const createScenario = () => {
+    if (!window.confirm("¿Crear un escenario vacío? Guarda o exporta primero los cambios que quieras conservar.")) return;
+    setScenario({ ...clone(sampleScenario), scenarioName: "Nuevo escenario", centers: [], zones: [], routes: [] });
+    setOptimization(null);
+    setActive("dashboard");
+    setNotice({ type: "success", text: "Escenario creado. Registra los centros, las zonas y sus rutas." });
+  };
 
   const importFile = async (file) => {
     try {
@@ -97,58 +92,23 @@ export default function App() {
     }
   };
 
-  return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <div className="brand"><div className="brand-icon"><HeartHandshake size={23}/></div><div><b>HumanAid</b><small>Gestión humanitaria</small></div></div>
-        <div className="nav-label">MENÚ PRINCIPAL</div>
-        {nav.map(([id, label, Icon]) => <button key={id} className={`nav-item ${active === id ? "selected" : ""}`} onClick={() => setActive(id)}><Icon size={18}/><span>{label}</span>{active === id && <ChevronRight size={15} className="nav-arrow"/>}</button>)}
-        <div className="sidebar-bottom"><div className="status-dot"/> Modo de trabajo local <small>Los cambios se guardan al pulsar Guardar.</small></div>
-      </aside>
-
-      <main className="main">
-        <header className="topbar">
-          <div><span className="eyebrow">SISTEMA DE DISTRIBUCIÓN</span><h1>{nav.find(x => x[0] === active)?.[1]}</h1></div>
-          <div className="top-actions"><button className="btn btn-light" onClick={persist}><Save size={16}/> Guardar</button><button className="btn btn-primary" onClick={optimize} disabled={busy}><Activity size={16}/>{busy ? "Enviando..." : "Enviar a optimización"}</button></div>
-        </header>
-
-        {notice && <div className={`notice ${notice.type}`}><span>{notice.type === "error" ? <CircleAlert size={18}/> : <ShieldCheck size={18}/>}</span><div>{notice.text}</div><button onClick={() => setNotice(null)}><X size={16}/></button></div>}
-
-        {active === "dashboard" && <Dashboard scenario={scenario} stats={{activeCenters,totalPopulation,demandCount,blocked}} errors={errors} setActive={setActive}/>}
-        {active === "centers" && <Centers scenario={scenario} update={update}/>}
-        {active === "aid" && <Aid scenario={scenario} update={update}/>}
-        {active === "zones" && <Zones scenario={scenario} update={update}/>}
-        {active === "routes" && <Routes scenario={scenario} update={update}/>}
-        {active === "scenario" && <ScenarioPage scenario={scenario} errors={errors} fileRef={fileRef} importFile={importFile} exportFile={exportFile} setScenario={setScenario}/>}
-        {active === "results" && <OptimizationResults optimization={optimization} currentScenario={scenario} busy={busy}/>}
-        <footer>HumanAid · Proyecto final de Análisis y Diseño de Algoritmos II <span>Interfaz de gestión de escenarios</span></footer>
-      </main>
-      <input ref={fileRef} hidden type="file" accept=".json,application/json" onChange={e => e.target.files?.[0] && importFile(e.target.files[0])}/>
-    </div>
-  );
-}
-
-function Dashboard({ scenario, stats, errors, setActive }) {
-  return <div className="content">
-    <div className="welcome"><div><span className="eyebrow light">PANEL DE CONTROL</span><h2>Administra los recursos y necesidades</h2><p>Configura el escenario de emergencia antes de ejecutar la optimización.</p></div><div className="welcome-mark"><HeartHandshake size={48}/></div></div>
-    <div className="stats-grid">
-      <Stat label="Centros activos" value={stats.activeCenters} hint={`${scenario.centers.length} registrados`} icon={Building2}/>
-      <Stat label="Zonas afectadas" value={scenario.zones.length} hint={`${stats.totalPopulation.toLocaleString("es-CO")} personas estimadas`} icon={MapPin}/>
-      <Stat label="Tipos de ayuda" value={scenario.aidTypes.length} hint={`${stats.demandCount.toLocaleString("es-CO")} unidades demandadas`} icon={Boxes}/>
-      <Stat label="Rutas bloqueadas" value={stats.blocked} hint={`${scenario.routes.length} rutas registradas`} icon={Truck}/>
-    </div>
-    <div className="two-col">
-      <section className="panel"><div className="panel-heading"><div><h3>Configuración del escenario</h3><p>Accede a los módulos para completar los datos.</p></div><span className="tag">En edición</span></div>
-        {nav.slice(1, -1).map(([id,label,Icon]) => <button className="quick-link" key={id} onClick={() => setActive(id)}><span className="quick-icon"><Icon size={18}/></span><span>{label}</span><ChevronRight size={16}/></button>)}
-      </section>
-      <section className="panel"><div className="panel-heading"><div><h3>Validación de datos</h3><p>Revisión previa al envío al solver.</p></div></div>
-        <div className={`validation-summary ${errors.length ? "has-errors" : "valid"}`}><div className="validation-number">{errors.length}</div><div><b>{errors.length ? "Hay observaciones por corregir" : "Estructura de datos válida"}</b><small>{errors.length ? "Corrige los errores en los módulos correspondientes." : "El escenario cumple las validaciones básicas del frontend."}</small></div></div>
-        {errors.slice(0,5).map((e,i) => <div className="error-line" key={i}><CircleAlert size={14}/>{e}</div>)}
-        {!errors.length && <div className="success-line"><ShieldCheck size={16}/> Puedes enviar el escenario al backend.</div>}
-        <div className="info-note">La validación de interfaz no reemplaza las validaciones del backend ni las restricciones matemáticas del modelo.</div>
-      </section>
-    </div>
-  </div>;
+  return <>
+    <Workspace scenario={scenario} active={active} setActive={setActive} optimization={optimization}
+      busy={busy} errors={errors} notice={notice} onDismiss={() => setNotice(null)}
+      onSave={persist} onOptimize={optimize} onImport={() => fileRef.current?.click()} onNew={createScenario}>
+      {active === "centers" && <Centers scenario={scenario} update={update}/>}
+      {active === "aid" && <Aid scenario={scenario} update={update}/>}
+      {active === "zones" && <Zones scenario={scenario} update={update}/>}
+      {active === "routes" && <Routes scenario={scenario} update={update}/>}
+      {active === "scenario" && <ScenarioPage scenario={scenario} errors={errors} fileRef={fileRef} exportFile={exportFile} setScenario={setScenario}/>}
+      {active === "results" && <OptimizationResults optimization={optimization} currentScenario={scenario} busy={busy}/>}
+    </Workspace>
+    <input ref={fileRef} hidden type="file" accept=".json,application/json" aria-label="Archivo de escenario" onChange={event => {
+      const file = event.target.files?.[0];
+      if (file) importFile(file);
+      event.target.value = "";
+    }}/>
+  </>;
 }
 
 function Centers({ scenario, update }) {
@@ -230,7 +190,7 @@ function Routes({ scenario, update }) {
   </div>;
 }
 
-function ScenarioPage({ scenario, errors, fileRef, importFile, exportFile, setScenario }) {
+function ScenarioPage({ scenario, errors, fileRef, exportFile, setScenario }) {
   return <div className="content"><SectionIntro title="Carga y administración de escenarios" desc="Importa escenarios en formato JSON, valida su estructura y exporta una copia para compartirla con el equipo."/>
     <div className="scenario-actions"><div className="panel upload-card"><div className="upload-icon"><Upload size={25}/></div><h3>Importar escenario</h3><p>Selecciona un archivo JSON con centros, ayudas, zonas, prioridades y rutas.</p><button className="btn btn-primary" onClick={()=>fileRef.current?.click()}><FileUp size={16}/> Seleccionar archivo</button></div><div className="panel upload-card"><div className="upload-icon"><Download size={25}/></div><h3>Exportar escenario</h3><p>Descarga la configuración actual para guardarla o compartirla.</p><button className="btn btn-light" onClick={exportFile}><Download size={16}/> Descargar JSON</button></div></div>
     <div className="panel"><div className="panel-heading"><div><h3>Instancia pequeña de prueba</h3><p>Escenario de demostración editable, basado en los rangos del enunciado.</p></div><span className="tag">2 centros · 4 zonas · 3 ayudas</span></div><div className="scenario-overview"><div><small>Centros</small><b>{scenario.centers.length}</b></div><div><small>Zonas</small><b>{scenario.zones.length}</b></div><div><small>Tipos de ayuda</small><b>{scenario.aidTypes.length}</b></div><div><small>Rutas</small><b>{scenario.routes.length}</b></div></div><button className="btn btn-light" onClick={()=>setScenario(clone(sampleScenario))}>Restaurar instancia de ejemplo</button><div className="subsection"><h4>Balance de oferta y demanda por ayuda</h4><div className="table-wrap"><table><thead><tr><th>Tipo de ayuda</th><th>Inventario total</th><th>Demanda total</th><th>Balance</th></tr></thead><tbody>{scenario.aidTypes.map(a=>{const stock=scenario.centers.filter(c=>c.active).reduce((sum,c)=>sum+Number(c.inventory?.[a.id]||0),0);const demand=scenario.zones.reduce((sum,z)=>sum+Number(z.demand?.[a.id]||0),0);return <tr key={a.id}><td><b>{a.name}</b><small>{a.unit}</small></td><td>{stock}</td><td>{demand}</td><td><span className={`tag ${stock>=demand?"tag-success":"tag-error"}`}>{stock>=demand?`Excedente ${stock-demand}`:`Déficit ${demand-stock}`}</span></td></tr>})}</tbody></table></div><p className="table-help">Este balance compara inventario disponible con demanda registrada; no reemplaza la optimización porque aún no considera capacidades de despacho ni rutas.</p></div></div>
